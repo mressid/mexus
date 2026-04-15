@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     llm_api_key: str | None = None
     llm_base_url: str | None = None
 
+    # Google Model Paramters
+    google_gemini_api_key: str
+    google_gemini_model_name: str
+
     vector_db_provider: str = Field(default="qdrant")
 
     qdrant_url: str = "http://localhost:6333"
@@ -44,6 +48,7 @@ class Settings(BaseSettings):
     crawl_delay_seconds: float = 0.2
     user_agent: str = "B2B-RAG-Bot/1.0"
     default_top_k: int = 4
+    logging_level: str = "INFO"
 
     def chroma_base_url(self) -> str:
         scheme = "https" if self.chroma_ssl else "http"
