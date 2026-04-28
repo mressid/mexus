@@ -2,7 +2,9 @@
 
 import hashlib
 
+from bs4 import BeautifulSoup
 from langchain_core.documents import Document
+from langchain.messages import AIMessage
 
 from src.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
 from src.config import Settings, get_settings
@@ -10,13 +12,30 @@ from src.rag.chunking import split_documents
 from src.singletons.celery_instance import app
 import random
 import time
+import re
 
-@app.task(name='analyse_document')
+
+@app.task(
+    name='analyse_document',
+    retry_backoff=True,
+    retry_kwargs={"max_retries": 3}
+)
 def analyse_documents(content: str, chunk_size: int, chunk_overlap: int, name: str, url: str):
-    payload = f"manual::{1}::{content}".encode("utf-8")
+    soup = BeautifulSoup(content, "lxml")
+    body = soup.body
+    # remove svgs
+    for svg_tag in body.find_all("svg"):
+        svg_tag.decompose()
+
+    for script_tag in body.find_all("script"):
+        script_tag.decompose()
+
+    cleaned_content = str(body)
+    print("Cleared text is", cleaned_content)
+    payload = f"manual::{1}::{cleaned_content}".encode("utf-8")
     settings = get_settings()
     doc = Document(
-        page_content=content,
+        page_content=cleaned_content,
         metadata={
             "chunk_id": hashlib.sha256(payload).hexdigest(),
             "title": name,
@@ -27,12 +46,12 @@ def analyse_documents(content: str, chunk_size: int, chunk_overlap: int, name: s
             "embedding_model_provider": settings.embedding_provider
             },
     )
-
-    chunks = split_documents([doc], chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    
+    chunks = split_documents([doc], chunk_size=2**17, chunk_overlap=chunk_overlap) # 65,536
     analyzer = get_analyzer_agent(settings)
     response_each_chunk = []
     for chunk in chunks:
-        time.sleep(1 + random.randint(5, 10) * 0.1)
+        time.sleep(random.randint(20, 30)) # being nice to server
         response = analyzer.invoke({
             "messages" : [
             {
@@ -41,7 +60,12 @@ def analyse_documents(content: str, chunk_size: int, chunk_overlap: int, name: s
             },
             {
                 "role": "user",
-                "content": "can you find an job elememt in the document ?"
+                "content": "can you find an element like post, product, job ... ?"
             },
         ]})
+        messages = response.get('messages')
+        if messages is None:
+            raise RuntimeError("API Level Error: Can't get messages instance")
+        ai_responses = list(filter(lambda mes: isinstance(mes, AIMessage), messages))
+        print(ai_responses)
         response_each_chunk.append(response)

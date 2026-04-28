@@ -19,4 +19,5 @@ def health() -> HealthResponse:
         embedding_model=settings.embedding_model,
         llm_provider=settings.llm_provider,
         llm_model=settings.llm_model,
+        google_llm=settings.google_gemini_model_name
     )

@@ -51,6 +51,7 @@ class HealthResponse(BaseModel):
     embedding_model: str
     llm_provider: str
     llm_model: str
+    google_llm: str
 
 
 class AnalyzeDocumentRequest(BaseModel):
