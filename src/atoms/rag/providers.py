@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import TypeVar
-from src.alogging import logger
+from src.atoms.alogging import logger
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
@@ -8,7 +8,7 @@ from langchain_openrouter import ChatOpenRouter
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 
-from src.config import Settings
+from src._config.config import Settings
 
 _EMBEDDING_PROVIDER_REGISTRY: dict[str, type["EmbeddingProvider"]] = {}
 _LLM_PROVIDER_REGISTRY: dict[str, type["LLMProvider"]] = {}

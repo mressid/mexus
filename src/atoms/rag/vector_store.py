@@ -5,7 +5,7 @@ from uuid import NAMESPACE_URL, uuid5
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
-from src.config import Settings
+from src._config.config import Settings
 
 
 TVectorStoreProvider = TypeVar("TVectorStoreProvider", bound="VectorStoreProvider")

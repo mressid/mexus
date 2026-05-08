@@ -6,14 +6,14 @@ from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 from langchain.messages import AIMessage
 
-from src.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
-from src.config import Settings, get_settings
-from src.rag.chunking import split_documents
-from src.singletons.celery_instance import app
+from src.atoms.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
+from src._config.config import get_settings
+from src.atoms.rag.chunking import split_documents
+from src._config.singletons.celery_instance import app
 import random
 import time
+from src.atoms.alogging import logger
 import re
-
 
 @app.task(
     name='analyse_document',
@@ -65,6 +65,7 @@ def analyse_documents(content: str, chunk_size: int, chunk_overlap: int, name: s
         ]})
         messages = response.get('messages')
         if messages is None:
+            logger.error("API Level Error: Can't get messages instance")
             raise RuntimeError("API Level Error: Can't get messages instance")
         ai_responses = list(filter(lambda mes: isinstance(mes, AIMessage), messages))
         print(ai_responses)

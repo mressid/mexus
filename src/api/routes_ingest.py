@@ -6,14 +6,15 @@ from langchain_core.documents import Document
 from langchain.messages import HumanMessage
 
 from src.api.schemas import AnalyzeDocumentRequest, IngestCrawlRequest, IngestResponse, IngestUrlsRequest
-from src.config import get_settings
-from src.ingestion.crawler import crawl_domain
-from src.ingestion.scraper import fetch_page, page_to_document
-from src.rag.chunking import split_documents
-from src.rag.embeddings import get_embeddings
-from src.rag.vector_store import get_vector_store, upsert_documents
-from src.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
-from src.jobs_interface.rag_background_jobs import analyse_documents
+from src._config.config import get_settings
+from src.atoms.ingestion.crawler import crawl_domain
+from src.atoms.ingestion.scraper import fetch_page, page_to_document
+from src.atoms.rag.chunking import split_documents
+from src.atoms.rag.embeddings import get_embeddings
+from src.atoms.rag.vector_store import get_vector_store, upsert_documents
+from src.atoms.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
+from src.atoms.jobs_interface.rag_background_jobs import analyse_documents
+from src.atoms.alogging import logger
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
@@ -50,6 +51,7 @@ def ingest_urls(payload: IngestUrlsRequest) -> IngestResponse:
     for url in payload.urls:
         try:
             page = fetch_page(str(url), settings)
+            logger.info(f"Fetched {url} with title: {page.title}")
             documents.append(page_to_document(page))
         except Exception as exc:
             raise HTTPException(status_code=400, detail=f"Failed to fetch {url}: {exc}") from exc

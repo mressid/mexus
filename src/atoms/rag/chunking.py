@@ -1,7 +1,7 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.ingestion.normalize import make_chunk_id
+from src.atoms.ingestion.normalize import make_chunk_id
 
 
 def split_documents(

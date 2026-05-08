@@ -1,5 +1,5 @@
-from src.config import Settings
-from src.rag.providers import get_llm_provider
+from src._config.config import Settings
+from src.atoms.rag.providers import get_llm_provider
 from langchain.agents import create_agent
 from langchain.messages import SystemMessage
 from .scraping_analyzer_tools import get_tools

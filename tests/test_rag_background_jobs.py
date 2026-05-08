@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 from langchain_core.documents import Document
 
-from src.jobs_interface import rag_background_jobs
+from src.atoms.jobs_interface import rag_background_jobs
 
 
 class FakeAnalyzer:

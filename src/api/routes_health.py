@@ -1,7 +1,8 @@
 from fastapi import APIRouter
 
+from src._config.singletons.celery_instance import worker_helth
 from src.api.schemas import HealthResponse
-from src.config import get_settings
+from src._config.config import get_settings
 
 router = APIRouter(tags=["health"])
 
@@ -21,3 +22,7 @@ def health() -> HealthResponse:
         llm_model=settings.llm_model,
         google_llm=settings.google_gemini_model_name
     )
+
+@router.get("/worker", response_model=dict)
+def health() -> dict:
+    return worker_helth()

@@ -5,9 +5,9 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from src.config import Settings
-from src.ingestion.normalize import canonicalize_url, is_same_domain
-from src.ingestion.scraper import ScrapedPage, fetch_page
+from src._config.config import Settings
+from src.atoms.ingestion.normalize import canonicalize_url, is_same_domain
+from src.atoms.ingestion.scraper import ScrapedPage, fetch_page
 
 
 def crawl_domain(

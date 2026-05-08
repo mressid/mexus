@@ -1,8 +1,8 @@
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from src.config import Settings
-from src.rag.providers import get_llm_provider
+from src._config.config import Settings
+from src.atoms.rag.providers import get_llm_provider
 
 
 SYSTEM_PROMPT = (

@@ -10,9 +10,9 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from src.config import Settings, get_settings
-from src.rag.embeddings import get_embeddings
-from src.rag.vector_store import (
+from src._config.config import Settings, get_settings
+from src.atoms.rag.embeddings import get_embeddings
+from src.atoms.rag.vector_store import (
     get_vector_store,
     list_vector_db_providers,
     upsert_documents,

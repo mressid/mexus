@@ -8,8 +8,8 @@ import sys
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from src.config import Settings, get_settings
-from src.rag.providers import get_llm_provider, list_llm_providers
+from src._config.config import Settings, get_settings
+from src.atoms.rag.providers import get_llm_provider, list_llm_providers
 
 
 def _build_settings_with_overrides(
