@@ -62,3 +62,30 @@ class AnalyzeDocumentRequest(BaseModel):
     chunk_overlap: int = 1024
     propmt: str = ""
 
+
+class JobStatus(BaseModel):
+    job_id: str
+    status: str
+    meta: dict = {}
+    result: dict | None = None
+
+
+class Link(BaseModel):
+    text: str
+    href: str
+
+class ExtractionContext(BaseModel):
+    body_text: str
+    raw_html: str
+    links: list[str]
+    script_text: str
+    html_metadata: str
+    http_headers: dict[str, str]
+    dns_records: dict[str, list[str]]
+
+class AnalysisContext(BaseModel):
+    item_type: str = "unknown"
+    schemas: list[dict] = []
+    endpoints: list[str] = []
+    technologies: list[str] = []
+    ssl_provider: str = "unknown"

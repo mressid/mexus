@@ -7,14 +7,13 @@ from langchain.messages import HumanMessage
 
 from src.api.schemas import AnalyzeDocumentRequest, IngestCrawlRequest, IngestResponse, IngestUrlsRequest
 from src._config.config import get_settings
-from src.atoms.ingestion.crawler import crawl_domain
-from src.atoms.ingestion.scraper import fetch_page, page_to_document
-from src.atoms.rag.chunking import split_documents
-from src.atoms.rag.embeddings import get_embeddings
-from src.atoms.rag.vector_store import get_vector_store, upsert_documents
-from src.atoms.agents.scraping_analyser.scraping_analyzer_agent import get_analyzer_agent
-from src.atoms.jobs_interface.rag_background_jobs import analyse_documents
-from src.atoms.alogging import logger
+from src.core.ingestion.crawler import crawl_domain
+from src.core.ingestion.scraper import fetch_page, page_to_document
+from src.core.rag.chunking import split_documents
+from src.core.rag.embeddings import get_embeddings
+from src.core.rag.vector_store import get_vector_store, upsert_documents
+from src.core.tasks.rag_background_jobs import analyse_documents
+from src.core.logging import logger
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
@@ -105,7 +104,8 @@ def analyse_docuement(payload: AnalyzeDocumentRequest):
         response = client.get(url)
         response.raise_for_status()
     content = response.text
-    job = analyse_documents.delay(content, chunk_size, chunk_overlap, name, url)
+    http_headers = dict(response.headers)
+    job = analyse_documents.delay(content, chunk_size, chunk_overlap, name, str(url), http_headers)
     return {
         "status": "STARTING",
         "jobId": job.id

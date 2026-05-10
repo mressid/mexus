@@ -4,7 +4,7 @@ app = Celery(
     "worker",
     broker="redis://localhost:6379/0",
     backend="redis://localhost:6379/0",
-    include=["src.atoms.jobs_interface.rag_background_jobs"],
+    include=["src.core.tasks.rag_background_jobs"],
 )
 
 app.conf.update(

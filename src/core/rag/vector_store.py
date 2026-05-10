@@ -58,6 +58,26 @@ class ChromaVectorStoreProvider(VectorStoreProvider):
 
 @vector_db_provider("qdrant")
 class QdrantVectorStoreProvider(VectorStoreProvider):
+    def _get_dimension(self, settings: Settings, embeddings: Embeddings) -> int:
+        """
+        Returns the embedding dimension. Uses a lookup table for common models
+        to avoid a 'probe' API call to the provider.
+        """
+        # Common model dimension lookup
+        dimensions = {
+            "text-embedding-3-small": 1536,
+            "text-embedding-3-large": 3072,
+            "text-embedding-ada-002": 1536,
+            "nomic-embed-text": 768,
+        }
+        
+        model_name = settings.embedding_model
+        if model_name in dimensions:
+            return dimensions[model_name]
+            
+        # Fallback: probe the provider
+        return len(embeddings.embed_query("dimension_probe"))
+
     def build(
         self,
         settings: Settings,
@@ -77,8 +97,8 @@ class QdrantVectorStoreProvider(VectorStoreProvider):
         try:
             client.get_collection(collection_name)
         except Exception:
-            # Create collection lazily and infer vector size from embedding output.
-            vector_size = len(embeddings.embed_query("dimension_probe"))
+            # Create collection lazily.
+            vector_size = self._get_dimension(settings, embeddings)
             client.create_collection(
                 collection_name=collection_name,
                 vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),

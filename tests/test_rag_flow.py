@@ -27,7 +27,7 @@ def test_ingest_then_query_round_trip(monkeypatch) -> None:
 
     from main import create_app
     from src.api import routes_ingest, routes_query
-    from src.atoms.ingestion.scraper import ScrapedPage
+    from src.core.ingestion.scraper import ScrapedPage
 
     def fake_fetch_page(url: str, settings) -> ScrapedPage:
         return ScrapedPage(

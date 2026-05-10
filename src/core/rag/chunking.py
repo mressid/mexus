@@ -1,7 +1,7 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.atoms.ingestion.normalize import make_chunk_id
+from src.core.ingestion.normalize import make_chunk_id
 
 
 def split_documents(
@@ -24,6 +24,7 @@ def split_documents(
             **chunk.metadata,
             "chunk_id": chunk_id,
             "chunk_index": index,
+            "site_url": chunk.metadata.get("url", ""),
         }
         enriched_chunks.append(Document(page_content=chunk.page_content, metadata=metadata))
 

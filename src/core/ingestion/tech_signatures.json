@@ -1,0 +1,161 @@
+[
+    {
+        "name": "Nginx",
+        "headers": {
+            "server": "nginx"
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "Apache",
+        "headers": {
+            "server": "apache"
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "Cloudflare",
+        "headers": {
+            "server": "cloudflare",
+            "cf-ray": ""
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "Vercel",
+        "headers": {
+            "server": "vercel",
+            "x-vercel-id": ""
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "Express.js",
+        "headers": {
+            "x-powered-by": "express"
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "PHP",
+        "headers": {
+            "x-powered-by": "php"
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "ASP.NET",
+        "headers": {
+            "x-powered-by": "asp.net",
+            "x-aspnet-version": ""
+        },
+        "html": null,
+        "scripts": null
+    },
+    {
+        "name": "React",
+        "headers": null,
+        "html": [
+            "data-reactroot",
+            "react-root"
+        ],
+        "scripts": [
+            "react.production",
+            "react-dom"
+        ]
+    },
+    {
+        "name": "Next.js",
+        "headers": {
+            "x-nextjs-cache": "",
+            "x-powered-by": "next.js"
+        },
+        "html": [
+            "_next/static",
+            "__NEXT_DATA__"
+        ],
+        "scripts": [
+            "_next/static"
+        ]
+    },
+    {
+        "name": "Vue.js",
+        "headers": null,
+        "html": [
+            "data-v-",
+            "vue-root"
+        ],
+        "scripts": [
+            "vue.js",
+            "vue.runtime"
+        ]
+    },
+    {
+        "name": "Angular",
+        "headers": null,
+        "html": [
+            "ng-version",
+            "ng-app",
+            "ng-controller"
+        ],
+        "scripts": [
+            "zone.js",
+            "angular"
+        ]
+    },
+    {
+        "name": "jQuery",
+        "headers": null,
+        "html": null,
+        "scripts": [
+            "jquery.min.js",
+            "jquery.js"
+        ]
+    },
+    {
+        "name": "WordPress",
+        "headers": {
+            "x-pingback": "/xmlrpc.php"
+        },
+        "html": [
+            "wp-content",
+            "wp-includes",
+            "wp-json"
+        ],
+        "scripts": [
+            "wp-embed"
+        ]
+    },
+    {
+        "name": "Shopify",
+        "headers": {
+            "x-shopify-stage": ""
+        },
+        "html": [
+            "cdn.shopify.com",
+            "shopify-payment-button"
+        ],
+        "scripts": [
+            "shopify.js"
+        ]
+    },
+    {
+        "name": "HubSpot",
+        "headers": {
+            "x-hs-cache-config": ""
+        },
+        "html": [
+            "hs-script-loader",
+            "js.hs-scripts.com"
+        ],
+        "scripts": [
+            "hubspot"
+        ]
+    }
+]

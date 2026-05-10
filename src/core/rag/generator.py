@@ -2,7 +2,7 @@ from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from src._config.config import Settings
-from src.atoms.rag.providers import get_llm_provider
+from src.core.rag.providers import get_llm_provider
 
 
 SYSTEM_PROMPT = (

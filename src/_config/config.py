@@ -44,11 +44,20 @@ class Settings(BaseSettings):
     chroma_ssl: bool = False
     default_collection: str = "default"
 
+    # MongoDB for job store
+    mongo_uri: str = "mongodb://localhost:27017"
+    mongo_db_name: str = "b2b_rag"
+
     request_timeout_seconds: float = 15.0
     crawl_delay_seconds: float = 0.2
     user_agent: str = "B2B-RAG-Bot/1.0"
     default_top_k: int = 4
-    logging_level: str = "INFO"
+    
+    # Logging Configuration
+    log_level: str = Field(default="INFO")
+    log_format: str = Field(
+        default="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+    )
 
     def chroma_base_url(self) -> str:
         scheme = "https" if self.chroma_ssl else "http"

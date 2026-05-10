@@ -5,8 +5,8 @@ from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
 from src._config.config import Settings
-from src.atoms.ingestion.normalize import canonicalize_url, make_document_id
-from src.atoms.alogging import logger
+from src.core.ingestion.normalize import canonicalize_url, make_document_id
+from src.core.logging import logger
 
 
 @dataclass
@@ -83,24 +83,6 @@ def extract_text_content(html: str) -> tuple[str, str]:
 
     
     return title, cleaned_text, script_text, header_metadata, links
-
-def extract_text_content_changed(html: str) -> tuple[str, str]:
-    soup = BeautifulSoup(html, "html.parser")
-
-    for tag in soup(["style", "noscript", "svg", "iframe", "nav", "footer"]):
-        tag.decompose()
-
-    title_tag = soup.find("title")
-    title = title_tag.get_text(strip=True) if title_tag else "Untitled"
-
-    body = soup.find("body") or soup
-    raw_text = body.get_text(separator="\n", strip=True)
-    cleaned_lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
-    cleaned_text = "\n".join(cleaned_lines)
-
-    return title, cleaned_text
-
-
 
 def page_to_document(page: ScrapedPage, crawl_depth: int = 0) -> Document:
     document_id = make_document_id(page.url, page.text)

@@ -4,8 +4,9 @@ import uvicorn
 from src.api.routes_health import router as health_router
 from src.api.routes_ingest import router as ingest_router
 from src.api.routes_query import router as query_router
+from src.api.routes_jobs import router as jobs_router
 from src._config.config import get_settings
-from src.atoms.alogging.instance import setup_logging
+from src.core.logging.instance import setup_logging
 setup_logging()
 
 def create_app() -> FastAPI:
@@ -14,6 +15,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(ingest_router)
     app.include_router(query_router)
+    app.include_router(jobs_router)
     return app
 
 

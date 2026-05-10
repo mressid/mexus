@@ -4,9 +4,9 @@ import httpx
 import pytest
 
 from src._config.config import Settings
-from src.atoms.ingestion.normalize import canonicalize_url, is_same_domain
-from src.atoms.ingestion.scraper import ScrapedPage, fetch_page
-from src.atoms.rag.chunking import split_documents
+from src.core.ingestion.normalize import canonicalize_url, is_same_domain
+from src.core.ingestion.scraper import ScrapedPage, fetch_page
+from src.core.rag.chunking import split_documents
 from langchain_core.documents import Document
 
 
@@ -77,7 +77,7 @@ def test_fetch_page_successful_response(dummy_settings: Settings, sample_html: s
     test_url = "https://example.com/page"
 
     # Mock the httpx.Client response
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_response = MagicMock()
         mock_response.text = sample_html
         mock_response.url = test_url
@@ -116,7 +116,7 @@ def test_fetch_page_http_error(dummy_settings: Settings) -> None:
     """Test fetch_page handles HTTP errors correctly."""
     test_url = "https://example.com/404"
 
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_response = MagicMock()
         mock_response.raise_for_status.side_effect = httpx.HTTPStatusError(
             "404 Not Found",
@@ -140,7 +140,7 @@ def test_fetch_page_timeout(dummy_settings: Settings) -> None:
     test_url = "https://example.com/slow"
     dummy_settings.request_timeout_seconds = 0.001  # Very short timeout
 
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_client = MagicMock()
         mock_client.get.side_effect = httpx.TimeoutException("Request timed out")
         mock_client.__enter__.return_value = mock_client
@@ -157,7 +157,7 @@ def test_fetch_page_with_custom_user_agent(dummy_settings: Settings, sample_html
     test_url = "https://example.com"
     dummy_settings.user_agent = "CustomBot/2.0 (Test)"
 
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_response = MagicMock()
         mock_response.text = sample_html
         mock_response.url = test_url
@@ -182,7 +182,7 @@ def test_fetch_page_respects_timeout_setting(dummy_settings: Settings, sample_ht
     test_url = "https://example.com"
     dummy_settings.request_timeout_seconds = 25.0
 
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_response = MagicMock()
         mock_response.text = sample_html
         mock_response.url = test_url
@@ -209,7 +209,7 @@ def test_fetch_page_empty_html(dummy_settings: Settings) -> None:
     test_url = "https://example.com/empty"
     empty_html = "<html><head><title></title></head><body></body></html>"
 
-    with patch("src.atoms.ingestion.scraper.httpx.Client") as mock_client_class:
+    with patch("src.core.ingestion.scraper.httpx.Client") as mock_client_class:
         mock_response = MagicMock()
         mock_response.text = empty_html
         mock_response.url = test_url

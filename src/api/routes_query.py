@@ -2,8 +2,8 @@ from fastapi import APIRouter, HTTPException
 
 from src.api.schemas import Citation, QueryRequest, QueryResponse
 from src._config.config import get_settings
-from src.atoms.rag.generator import generate_answer
-from src.atoms.rag.retriever import retrieve_documents
+from src.core.rag.generator import generate_answer
+from src.core.rag.retriever import retrieve_documents
 
 router = APIRouter(prefix="/query", tags=["query"])
 

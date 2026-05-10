@@ -1,8 +1,8 @@
 from langchain_core.documents import Document
 
 from src._config.config import Settings
-from src.atoms.rag.embeddings import get_embeddings
-from src.atoms.rag.vector_store import get_vector_store
+from src.core.rag.embeddings import get_embeddings
+from src.core.rag.vector_store import get_vector_store
 
 
 def retrieve_documents(
